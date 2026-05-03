@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCommerce IA - Services IA et sites web pour e-commerce</title>
+  <meta name="description" content="Création de chatbots IA, sites e-commerce, landing pages et optimisation conversion pour boutiques en ligne." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #020617;
+      color: white;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1150px, 92%); margin: auto; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 211, 238, .12);
+      border: 1px solid rgba(34, 211, 238, .35);
+      color: #a5f3fc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(2, 6, 23, .85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+    .logo-icon {
+      width: 42px; height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22d3ee, #2563eb);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 16px 35px rgba(8,145,178,.3);
+    }
+    nav ul { display: flex; list-style: none; gap: 28px; color: #cbd5e1; font-size: 14px; }
+    nav a:hover { color: white; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: .2s;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-primary { background: #06b6d4; color: white; box-shadow: 0 18px 40px rgba(8,145,178,.35); }
+    .btn-primary:hover { background: #22d3ee; transform: translateY(-2px); }
+    .btn-light { background: white; color: #020617; }
+    .btn-light:hover { background: #cffafe; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.18); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0 70px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -200px auto auto 50%;
+      width: 520px;
+      height: 520px;
+      transform: translateX(-50%);
+      background: rgba(34,211,238,.2);
+      filter: blur(90px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .98;
+      letter-spacing: -3px;
+      margin-top: 24px;
+    }
+    .hero p {
+      margin-top: 24px;
+      color: #cbd5e1;
+      font-size: 18px;
+      max-width: 620px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 38px;
+      max-width: 620px;
+    }
+    .stat {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 26px;
+      padding: 18px;
+    }
+    .stat strong { display: block; color: #67e8f9; font-size: 25px; }
+    .stat span { color: #94a3b8; font-size: 13px; }
+    .mockup {
+      position: relative;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 36px;
+      padding: 18px;
+      box-shadow: 0 30px 90px rgba(8,145,178,.2);
+    }
+    .mockup-inner {
+      background: #020617;
+      border-radius: 26px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding-bottom: 18px;
+    }
+    .chat-profile { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 48px; height: 48px;
+      border-radius: 18px;
+      background: #06b6d4;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+    .online { color: #86efac; font-size: 13px; }
+    .pill {
+      background: rgba(34,197,94,.13);
+      color: #86efac;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .messages { margin-top: 22px; display: grid; gap: 14px; }
+    .bubble {
+      max-width: 86%;
+      padding: 15px 18px;
+      border-radius: 24px;
+      font-size: 14px;
+    }
+    .bubble.client { background: rgba(255,255,255,.09); color: #e2e8f0; }
+    .bubble.ai { background: #06b6d4; color: white; margin-left: auto; }
+    section { padding: 78px 0; }
+    .section-head { text-align: center; max-width: 780px; margin: 0 auto 42px; }
+    .eyebrow {
+      color: #67e8f9;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    h2 {
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-top: 14px;
+    }
+    .section-head p { color: #cbd5e1; margin-top: 16px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 32px;
+      padding: 28px;
+      transition: .2s;
+    }
+    .card:hover { transform: translateY(-5px); background: rgba(255,255,255,.08); }
+    .card-icon {
+      width: 56px; height: 56px;
+      border-radius: 20px;
+      background: rgba(34,211,238,.12);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 24px; margin-bottom: 12px; }
+    .card p { color: #cbd5e1; }
+    .why {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 40px;
+      padding: 42px;
+    }
+    .why p { color: #cbd5e1; margin-top: 18px; }
+    .why-list { display: grid; gap: 14px; }
+    .why-item {
+      background: rgba(2,6,23,.65);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+    }
+    .why-item span {
+      width: 42px; height: 42px;
+      flex: none;
+      border-radius: 16px;
+      background: rgba(34,211,238,.12);
+      display: grid;
+      place-items: center;
+    }
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .price-card {
+      position: relative;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 34px;
+      padding: 30px;
+    }
+    .price-card.popular {
+      border-color: #67e8f9;
+      background: rgba(34,211,238,.12);
+      box-shadow: 0 30px 90px rgba(8,145,178,.25);
+      transform: scale(1.03);
+    }
+    .recommended {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #67e8f9;
+      color: #020617;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .price-card small { color: #67e8f9; font-weight: 900; }
+    .price-card h3 { font-size: 30px; margin-top: 8px; }
+    .price { margin-top: 20px; font-size: 46px; font-weight: 900; letter-spacing: -2px; }
+    .price span { font-size: 16px; color: #94a3b8; font-weight: 600; }
+    .price-card p { color: #cbd5e1; margin: 14px 0 22px; min-height: 72px; }
+    .features { list-style: none; display: grid; gap: 13px; margin-top: 24px; color: #cbd5e1; }
+    .features li::before { content: "✓"; color: #67e8f9; font-weight: 900; margin-right: 10px; }
+    .launch {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      border-radius: 40px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .launch p { color: #e0f2fe; margin-top: 16px; }
+    .faq-wrap { max-width: 850px; margin: auto; }
+    details {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 24px;
+      padding: 22px;
+      margin-top: 14px;
+    }
+    summary { cursor: pointer; font-weight: 900; font-size: 18px; }
+    details p { color: #cbd5e1; margin-top: 14px; }
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 40px;
+      padding: 42px;
+    }
+    .contact p { color: #cbd5e1; margin-top: 16px; }
+    form { display: grid; gap: 14px; }
+    input, select, textarea {
+      width: 100%;
+      background: #020617;
+      color: white;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 16px;
+      outline: none;
+      font: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: #67e8f9; }
+    .form-note { font-size: 12px; color: #64748b !important; text-align: center; }
+    footer {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 28px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+    .chatbot-button {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      border: none;
+      background: #06b6d4;
+      color: white;
+      border-radius: 999px;
+      padding: 16px 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 18px 45px rgba(8,145,178,.45);
+    }
+    .chatbot {
+      position: fixed;
+      right: 22px;
+      bottom: 86px;
+      width: min(390px, calc(100vw - 44px));
+      background: #020617;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 28px;
+      overflow: hidden;
+      z-index: 60;
+      box-shadow: 0 30px 100px rgba(0,0,0,.45);
+      display: none;
+    }
+    .chatbot.active { display: block; }
+    .chatbot-top {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chatbot-close {
+      background: rgba(255,255,255,.15);
+      border: none;
+      color: white;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+    }
+    .chatbot-messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .bot-msg, .user-msg {
+      max-width: 84%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+    }
+    .bot-msg { background: rgba(255,255,255,.08); color: #e2e8f0; }
+    .user-msg { background: #06b6d4; color: white; margin-left: auto; }
+    .quick-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 16px 12px;
+    }
+    .quick-buttons button {
+      background: rgba(255,255,255,.08);
+      color: #cbd5e1;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chatbot-input {
+      display: flex;
+      gap: 8px;
+      padding: 14px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .chatbot-input input { border-radius: 16px; padding: 13px; }
+    .chatbot-input button {
+      background: #06b6d4;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 0 16px;
+      cursor: pointer;
+      font-weight: 900;
+    }
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .hero-grid, .why, .contact, .launch { grid-template-columns: 1fr; }
+      .cards, .pricing { grid-template-columns: 1fr; }
+      .price-card.popular { transform: none; }
+      .stats { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-icon">✦</div>
+        <div>
+          <div>NovaCommerce IA</div>
+          <small style="color:#94a3b8;">IA, sites web et e-commerce</small>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#resultats">Résultats</a></li>
+          <li><a href="#prix">Offres</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-light" href="#contact">Audit gratuit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">🛒 Pour boutiques e-commerce, Shopify, marques et entrepreneurs</div>
+          <h1>Des solutions digitales pour vendre mieux en ligne.</h1>
+          <p>On crée ton chatbot IA, ton site web, tes pages de vente et les outils qui aident ta boutique à répondre plus vite, rassurer les visiteurs et convertir plus efficacement.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#prix">Voir les offres →</a>
+            <a class="btn btn-outline" href="#contact">Demander mon audit gratuit</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>Chatbot</strong><span>Support client IA</span></div>
+            <div class="stat"><strong>Site web</strong><span>Landing page ou boutique</span></div>
+            <div class="stat"><strong>Conversion</strong><span>Pages mieux optimisées</span></div>
+          </div>
+        </div>
+
+        <div class="mockup">
+          <div class="mockup-inner">
+            <div class="chat-header">
+              <div class="chat-profile">
+                <div class="avatar">🤖</div>
+                <div>
+                  <strong>Assistant boutique</strong>
+                  <div class="online">En ligne maintenant</div>
+                </div>
+              </div>
+              <div class="pill">IA active</div>
+            </div>
+            <div class="messages">
+              <div class="bubble client">Bonjour 👋 Est-ce que vous pouvez m’aider à choisir ?</div>
+              <div class="bubble ai">Oui. Je peux te conseiller selon ton besoin, ton budget et le produit que tu recherches.</div>
+              <div class="bubble client">Et si j’ai une question sur ma commande ?</div>
+              <div class="bubble ai">Je peux aussi t’aider avec la livraison, les retours et le suivi de commande.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Services</div>
+          <h2>Ce que tu peux proposer à tes clients</h2>
+          <p>Le chatbot reste l’offre principale, mais tu peux vendre d’autres services complémentaires pour augmenter le panier moyen.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>Chatbot IA e-commerce</h3>
+            <p>Un assistant IA qui répond aux questions clients : livraison, retours, tailles, produits, garanties, suivi et objections d’achat.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Création de site web</h3>
+            <p>Création d’un site vitrine, d’une landing page ou d’une boutique e-commerce moderne pour présenter une marque et vendre en ligne.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛍️</div>
+            <h3>Pages produit optimisées</h3>
+            <p>Amélioration des fiches produits avec des textes plus vendeurs, des arguments clairs, des FAQ et des appels à l’action plus efficaces.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Suivi de commande</h3>
+            <p>Ajout d’un système pour aider les clients à trouver les informations liées à leur commande, la livraison ou les retours.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📩</div>
+            <h3>Capture de prospects</h3>
+            <p>Mise en place de formulaires, popups ou scénarios chatbot pour récupérer les emails des visiteurs intéressés.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔧</div>
+            <h3>Maintenance mensuelle</h3>
+            <p>Mises à jour, petites modifications, amélioration des réponses du chatbot et ajustements du site chaque mois.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultats">
+      <div class="container">
+        <div class="why">
+          <div>
+            <div class="eyebrow">Pourquoi ça se vend</div>
+            <h2>Les boutiques veulent plus qu’un outil. Elles veulent un système prêt à l’emploi.</h2>
+            <p>Un client ne veut pas seulement “un chatbot”. Il veut moins de messages répétitifs, un site plus propre, des visiteurs mieux guidés et une meilleure expérience d’achat.</p>
+          </div>
+          <div class="why-list">
+            <div class="why-item"><span>⏱️</span><div><strong>Gain de temps</strong><p>Moins de questions répétitives à gérer manuellement.</p></div></div>
+            <div class="why-item"><span>🛡️</span><div><strong>Plus de confiance</strong><p>Des réponses claires sur le site, les produits et la livraison.</p></div></div>
+            <div class="why-item"><span>🚀</span><div><strong>Meilleure conversion</strong><p>Un site et un chatbot qui accompagnent mieux les visiteurs.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prix">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Offres</div>
+          <h2>Des offres simples et vendables</h2>
+          <p>Tu peux commencer avec des prix accessibles, puis vendre plus cher grâce aux options : site, suivi, maintenance et optimisation.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="price-card">
+            <small>Pour démarrer</small>
+            <h3>Chatbot Starter</h3>
+            <div class="price">149€ <span>/mois</span></div>
+            <p>Pour une petite boutique qui veut répondre automatiquement aux questions fréquentes.</p>
+            <a class="btn btn-light" style="width:100%;" href="#contact">Choisir Starter</a>
+            <ul class="features">
+              <li>Chatbot IA simple</li>
+              <li>FAQ livraison, retours, tailles, produits</li>
+              <li>Personnalisation à la marque</li>
+              <li>Questions / réponses illimitées</li>
+              <li>Support par email</li>
+            </ul>
+          </div>
+
+          <div class="price-card popular">
+            <div class="recommended">Recommandé</div>
+            <small>Le plus facile à vendre</small>
+            <h3>Pack Pro</h3>
+            <div class="price">299€ <span>/mois</span></div>
+            <p>Pour une boutique qui veut un chatbot plus complet avec options et maintenance.</p>
+            <a class="btn btn-primary" style="width:100%;" href="#contact">Choisir Pro</a>
+            <ul class="features">
+              <li>Chatbot IA complet</li>
+              <li>Suivi de commande</li>
+              <li>Capture email des prospects</li>
+              <li>Assistant d’achat simple</li>
+              <li>Modifications mensuelles</li>
+              <li>Support prioritaire</li>
+            </ul>
+          </div>
+
+          <div class="price-card">
+            <small>Service premium</small>
+            <h3>Site + Chatbot</h3>
+            <div class="price">499€ <span>/mois</span></div>
+            <p>Pour les clients qui veulent un site propre avec chatbot IA, pages optimisées et suivi mensuel.</p>
+            <a class="btn btn-light" style="width:100%;" href="#contact">Choisir Premium</a>
+            <ul class="features">
+              <li>Création ou amélioration du site</li>
+              <li>Chatbot IA personnalisé</li>
+              <li>Pages produit ou landing page</li>
+              <li>Suivi de commande</li>
+              <li>Maintenance mensuelle</li>
+              <li>Optimisation continue</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="launch">
+          <div>
+            <div class="eyebrow" style="color:#e0f2fe;">Offre de lancement</div>
+            <h2>Demande un audit gratuit de ta boutique</h2>
+            <p>Envoie ton site. On te dira quoi améliorer : chatbot, pages produit, tunnel, design, FAQ ou expérience client.</p>
+          </div>
+          <a class="btn btn-light" href="#contact">Demander l’audit →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Questions fréquentes</h2>
+        </div>
+        <details>
+          <summary>Est-ce que vous faites seulement des chatbots ?</summary>
+          <p>Le chatbot est l’offre principale, mais nous pouvons aussi créer ou améliorer un site, optimiser les pages produit et mettre en place des options comme le suivi de commande.</p>
+        </details>
+        <details>
+          <summary>Est-ce adapté à Shopify ?</summary>
+          <p>Oui. Les services sont pensés pour les boutiques Shopify, WooCommerce ou autres sites e-commerce.</p>
+        </details>
+        <details>
+          <summary>Est-ce que ça garantit plus de ventes ?</summary>
+          <p>Non, personne ne peut garantir des ventes. L’objectif est d’améliorer l’expérience client, les réponses, la confiance et la conversion du site.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h2>Prêt à améliorer ta boutique ?</h2>
+            <p>Remplis ce formulaire avec ton site et ton objectif. On te proposera le service le plus adapté.</p>
+            <p>📩 gab220312@gmail.com</p>
+            <p>✅ Réponse rapide • Audit gratuit • Sans engagement</p>
+          </div>
+          <form action="https://formsubmit.co/gab220312@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nouvelle demande depuis ton site e-commerce IA">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input id="name" name="Prénom" placeholder="Ton prénom" required />
+            <input id="email" name="Email" placeholder="Ton email" type="email" required />
+            <input id="website" name="Site web" placeholder="Lien de ta boutique" required />
+            <select id="need" name="Service demandé">
+              <option>Je veux un chatbot IA</option>
+              <option>Je veux créer un site web</option>
+              <option>Je veux améliorer mon site actuel</option>
+              <option>Je veux un pack site + chatbot</option>
+              <option>Je veux optimiser mes pages produit</option>
+            </select>
+            <textarea id="message" name="Message" placeholder="Explique rapidement ton besoin..."></textarea>
+            <button class="btn btn-primary" type="submit">Envoyer ma demande →</button>
+            <p class="form-note">Quand quelqu’un envoie le formulaire, tu reçois la demande directement par email.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 NovaCommerce IA. Services IA, sites web et optimisation pour boutiques e-commerce. Les résultats dépendent de ton trafic, ton offre et ton marché.
+  </footer>
+
+  <button class="chatbot-button" onclick="toggleChat()">💬 Parler à l’IA</button>
+
+  <div class="chatbot" id="chatbot">
+    <div class="chatbot-top">
+      <div>
+        <strong>Assistant IA</strong>
+        <div style="font-size:12px;color:#e0f2fe;">Réponse instantanée</div>
+      </div>
+      <button class="chatbot-close" onclick="toggleChat()">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="bot-msg">Salut 👋 Je peux t’aider à choisir entre chatbot IA, création de site, amélioration de site ou pack complet.</div>
+    </div>
+    <div class="quick-buttons">
+      <button onclick="quickAsk('Je veux un chatbot IA')">Chatbot</button>
+      <button onclick="quickAsk('Je veux créer un site web')">Site web</button>
+      <button onclick="quickAsk('Quel prix choisir ?')">Prix</button>
+      <button onclick="quickAsk('Je veux un audit gratuit')">Audit gratuit</button>
+    </div>
+    <div class="chatbot-input">
+      <input id="chatInput" placeholder="Écris ta question..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button onclick="sendChat()">➜</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      document.getElementById("chatbot").classList.toggle("active");
+    }
+
+    function botReply(text) {
+      const m = text.toLowerCase();
+      if (m.includes("prix") || m.includes("tarif") || m.includes("combien") || m.includes("choisir")) {
+        return "Tu peux commencer avec le Chatbot Starter à 149€/mois, choisir le Pack Pro à 299€/mois, ou prendre Site + Chatbot à 499€/mois si tu veux aussi un site ou une amélioration complète.";
+      }
+      if (m.includes("site") || m.includes("web") || m.includes("landing")) {
+        return "Oui, nous pouvons créer une landing page, un site vitrine ou améliorer une boutique e-commerce existante avec des pages plus claires et plus vendeuses.";
+      }
+      if (m.includes("chatbot") || m.includes("ia") || m.includes("support")) {
+        return "Le chatbot IA répond aux questions clients, aide pour la livraison, les retours, les produits, le suivi de commande et peut récupérer les prospects intéressés.";
+      }
+      if (m.includes("audit") || m.includes("gratuit") || m.includes("appel") || m.includes("contact")) {
+        return "Clique sur le bouton 'Demander mon audit gratuit' et envoie ton site. On regardera ce qui peut être amélioré : chatbot, design, pages produit ou conversion.";
+      }
+      return "Je peux t’aider à choisir. Tu veux surtout un chatbot IA, un site web, une amélioration de ton site actuel ou un pack complet ?";
+    }
+
+    function addMessage(text, type) {
+      const box = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = type === "user" ? "user-msg" : "bot-msg";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendChat() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      input.value = "";
+      setTimeout(() => addMessage(botReply(text), "bot"), 250);
+    }
+
+    function quickAsk(text) {
+      document.getElementById("chatbot").classList.add("active");
+      addMessage(text, "user");
+      setTimeout(() => addMessage(botReply(text), "bot"), 250);
+    }
+  </script>
+</body>
+</html>
